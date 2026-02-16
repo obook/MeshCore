@@ -59,6 +59,7 @@ public:
   bool isExternalPowered() override;
   void initWatchdogTimer(uint32_t timeout_ms);
   void feedWatchdogTimer();
+  void enterLightSleep(uint32_t secs, int pin_wake_btn = -1) { sleep(secs); }
 
   void attachDynamicPrefs(KeyValueStore* prefs) { }  // no-op
   uint32_t getResetReason() const override;
