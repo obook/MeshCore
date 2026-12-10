@@ -15,7 +15,6 @@
 #define M6_POWEROFF_HOLD_MILLIS     3900    // Meshtastic: hold time before power off
 #define M6_BTN_BOOT_HOLDOFF_MILLIS  30000   // Meshtastic: ignore presses that start earlier
 #define M6_BATT_READ_MILLIS         30000
-#define M6_WATCHDOG_SECS            90
 #define M6_DFU_MAGIC_SKIP           0x6D    // tells the bootloader to start the firmware at once
 #define M6_RX_FLASH_MILLIS          400     // blue flashing after each received packet
 #define M6_POWERON_HOLD_MILLIS      3000    // Elecrow: hold 3 s to power on

@@ -32,7 +32,8 @@ and the M6 repeater (`ThinkNode_M6_repeater`).
   every 3 s on battery (PR #3928)
 - [x] M6: the I2C bus is freed at boot, after a reset left the RTC holding
   it (PR #3926, merged)
-- [x] M6: 90 s watchdog (PR #3927)
+- [x] M6: watchdog. Upstream now has a 30 s watchdog for every nRF52
+  board, so our 90 s one is gone (PR #3927 superseded)
 - [x] M6: a short red flash every second while the sun charges, steady red
   on USB only. The manual's steady light stayed on for seconds at a time
   under changing light. Fork only, kept out of #3928
@@ -74,8 +75,9 @@ and the M6 repeater (`ThinkNode_M6_repeater`).
   the rebase drops our copies
 - [ ] Once #3964 is merged: replace `UI_CLOCK_EU_DST` with
   `-D UI_CLOCK_DST=1` in the fork's M1 and M5 builds
-- [ ] PRs #3927 and #3928 (M6) are on hold: the maintainer wants LEDs,
-  buttons and the watchdog shared across boards, after the UI refactor
+- [ ] PR #3928 (M6) is on hold: the maintainer wants LEDs and buttons
+  shared across boards, after the UI refactor
+- [ ] Close PR #3927: upstream's nRF52 watchdog replaces it
 - [ ] M6: the DC/DC converter is never enabled (`begin()` calls
   `NRF52Board::begin()`, not `NRF52BoardDCDC::begin()`). Check first that
   the PCB has the DC/DC inductor, for example in Meshtastic
