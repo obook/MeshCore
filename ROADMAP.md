@@ -39,9 +39,12 @@ and the M6 repeater (`ThinkNode_M6_repeater`).
   under changing light. Fork only, kept out of #3928
 - [x] M6 repeater: a double-click saves the GPS position and sends a
   zero-hop advert, a triple-click turns the GPS on or off
-- [x] M1 USB: beeps on new messages. Over USB the radio always looks
-  connected to an app, so it never beeped (PR #4072, draft; upstream gets
-  the fix in all three companion UIs, the fork in the new UI only)
+- [x] M1 USB: beeps and wakes the screen on new messages. Over USB the
+  radio always looks connected to an app, so it did neither (PR #4072)
+- [x] The backlight setting for messages also lights on channel messages
+  (PR #4074)
+- [x] E-ink: accented letters show without their accents instead of
+  vanishing, emoji show as "?" (PR #4075)
 
 ## To check on the hardware
 
@@ -74,9 +77,9 @@ and the M6 repeater (`ThinkNode_M6_repeater`).
   `set ui.backlight_delay 15`, and `set ui.backlight_on_keys 1` so both
   side buttons light it
 - [ ] Rebase `thinknode_obook` on the official `dev` from time to time
-- [ ] Follow PRs #3741, #3964, #4072 and #1686: once they are merged
-  upstream, the rebase drops our copies. Our #4072 commit differs from the
-  PR (new UI only): drop it from the rebase and keep upstream's version
+- [ ] Follow PRs #3741, #3964, #4072, #4074, #4075 and #1686: once they
+  are merged upstream, the rebase drops our copies. For #4072, also drop
+  our first beep commit (new UI only, `CAN_TELL_APP_CONNECTED`)
 - [ ] Once #3964 is merged: replace `UI_CLOCK_EU_DST` with
   `-D UI_CLOCK_DST=1` in the fork's M1 and M5 builds
 - [ ] PR #3928 (M6) is on hold: the maintainer wants LEDs and buttons
@@ -84,8 +87,6 @@ and the M6 repeater (`ThinkNode_M6_repeater`).
 - [ ] M6: the DC/DC converter is never enabled (`begin()` calls
   `NRF52Board::begin()`, not `NRF52BoardDCDC::begin()`). Check first that
   the PCB has the DC/DC inductor, for example in Meshtastic
-- [ ] M1 USB: the e-ink screen stays off when a message arrives (same
-  cause as the missing beep)
 - [x] M6: from a powered-off board, a double reset may not open the UF2
   drive; plug the USB first. Noted in the M6 notes
 - [ ] M6: skip the double-click when no GPS was detected
