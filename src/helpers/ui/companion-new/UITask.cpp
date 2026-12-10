@@ -985,7 +985,7 @@ void UITask::onMessageRecv(mesh::Packet *pkt, const ContactInfo &from, uint8_t t
   setCurrScreen(msg_preview);
 
   if (_display != NULL) {
-    if (!_display->isOn() && !hasConnection()) {
+    if (!_display->isOn() && !appHandlesAlerts()) {
       _display->turnOn(_node_prefs->ui_max_partial);
     }
     if (_display->isOn()) {
@@ -1008,7 +1008,7 @@ void UITask::onChannelMessageRecv(mesh::Packet *pkt, ChannelDetails& channel_det
   setCurrScreen(msg_preview);
 
   if (_display != NULL) {
-    if (!_display->isOn() && !hasConnection()) {
+    if (!_display->isOn() && !appHandlesAlerts()) {
       _display->turnOn(_node_prefs->ui_max_partial);
     }
     if (_display->isOn()) {
