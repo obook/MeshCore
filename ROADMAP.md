@@ -69,6 +69,11 @@ and the M6 repeater (`ThinkNode_M6_repeater`).
 
 ## To do
 
+Next, in this order (decided 2026-12-10): the M6 DC/DC converter (check
+the inductor first), the M6 double-click without a GPS, the missing
+`initiateShutdown()`, then the M1 `gps_switch` PR. Meanwhile, answer the
+reviews of #4072, #4074, #4075 and the #1686 comment.
+
 - [ ] The M5 never sleeps while the phone stays connected
 - [ ] M1: the short sleep cycle saves nothing, since `sleep()` on the
   nRF52 only waits for the next interrupt
