@@ -947,6 +947,14 @@ void UITask::showAlert(const char* text, int duration_millis) {
   _alert_expiry = millis() + duration_millis;
 }
 
+// Over USB serial isConnected() is always true, so without Bluetooth or WiFi
+// the radio cannot tell whether an app is listening: beep on messages anyway.
+#if defined(BLE_PIN_CODE) || defined(ENABLE_WIFI_INTERFACE)
+  #define CAN_TELL_APP_CONNECTED true
+#else
+  #define CAN_TELL_APP_CONNECTED false
+#endif
+
 void UITask::notify(UIEventType t) {
 #if defined(PIN_BUZZER)
 switch(t){
@@ -997,7 +1005,7 @@ void UITask::onMessageRecv(mesh::Packet *pkt, const ContactInfo &from, uint8_t t
     }
   }
 
-  if (!hasConnection()) {
+  if (!hasConnection() || !CAN_TELL_APP_CONNECTED) {
     notify(UIEventType::contactMessage);
   }
 }
@@ -1017,7 +1025,7 @@ void UITask::onChannelMessageRecv(mesh::Packet *pkt, ChannelDetails& channel_det
     }
   }
 
-  if (!hasConnection()) {
+  if (!hasConnection() || !CAN_TELL_APP_CONNECTED) {
     notify(UIEventType::channelMessage);
   }
 }
