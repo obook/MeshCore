@@ -36,7 +36,7 @@ and the M6 repeater (`ThinkNode_M6_repeater`).
   board, so our 90 s one is gone (PR #3927 closed)
 - [x] M6: a short red flash every second while the sun charges, steady red
   on USB only. The manual's steady light stayed on for seconds at a time
-  under changing light. Fork only, kept out of #3928
+  under changing light. Added to #3928 as its last commit on 2026-12-10
 - [x] M6 repeater: a double-click saves the GPS position and sends a
   zero-hop advert, a triple-click turns the GPS on or off
 - [x] M1 USB: beeps and wakes the screen on new messages. Over USB the
