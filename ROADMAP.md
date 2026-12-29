@@ -1,10 +1,17 @@
 # Roadmap
 
-Our MeshCore fork for the ELECROW ThinkNode M5, M1 and M6, branch
-`thinknode_obook` of obook/MeshCore. It is the official `dev` branch plus
-the changes below, built as the companion Bluetooth firmware
-(`ThinkNode_M5_companion_radio_ble`, `ThinkNode_M1_companion_radio_ble`)
-and the M6 repeater (`ThinkNode_M6_repeater`).
+Our MeshCore fork for the ELECROW ThinkNode M5, M1 and M6 and the Seeed
+SenseCAP Solar, branch `meshcore_obook` of obook/MeshCore. It is the
+official `dev` branch plus the changes below, built as the companion
+Bluetooth firmware (`ThinkNode_M5_companion_radio_ble`,
+`ThinkNode_M1_companion_radio_ble`), the M1 USB companion
+(`ThinkNode_M1_companion_radio_usb`) and the M6 and Solar repeaters
+(`ThinkNode_M6_repeater`, `SenseCap_Solar_repeater`).
+
+Only `meshcore_obook` is built and flashed. Each upstream PR has its own
+branch, started from the official `dev`, then merged into
+`meshcore_obook`. Test the same commit on the M1, then the M6, then the
+Solar after a few days without errors on the M6.
 
 ## Done
 
@@ -45,6 +52,10 @@ and the M6 repeater (`ThinkNode_M6_repeater`).
   (PR #4074)
 - [x] E-ink: accented letters show without their accents instead of
   vanishing, emoji show as "?" (PR #4075)
+- [x] Periodic GPS: a first fix that takes more than 5 minutes now sets the
+  clock (PR #4218). Checked on the Solar on 2026-12-27, with the limit cut
+  to 20 s
+- [x] M6 and Solar repeaters: `ver` shows the git commit, like the M1
 
 ## To check on the hardware
 
@@ -81,10 +92,11 @@ reviews of #4072, #4074, #4075 and the #1686 comment.
   to act (commit bdaf7613, branch `m5-avant-rebase`). Until then:
   `set ui.backlight_delay 15`, and `set ui.backlight_on_keys 1` so both
   side buttons light it
-- [ ] Rebase `thinknode_obook` on the official `dev` from time to time
-- [ ] Follow PRs #3741, #3964, #4072, #4074, #4075 and #1686: once they
-  are merged upstream, the rebase drops our copies. For #4072, also drop
-  our first beep commit (new UI only, `CAN_TELL_APP_CONNECTED`)
+- [ ] Merge the official `dev` into `meshcore_obook` from time to time
+- [ ] Follow PRs #3741, #3964, #4072, #4074, #4075, #4218 and #1686: once
+  they are merged upstream, take the upstream version when merging `dev`.
+  For #4072, also drop our first beep code (new UI only,
+  `CAN_TELL_APP_CONNECTED`)
 - [ ] Once #3964 is merged: replace `UI_CLOCK_EU_DST` with
   `-D UI_CLOCK_DST=1` in the fork's M1 and M5 builds
 - [ ] PR #3928 (M6) is on hold: the maintainer wants LEDs and buttons
